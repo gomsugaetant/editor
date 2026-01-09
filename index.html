@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Text Editor</title>
+    <link rel="stylesheet" href="textEditor.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="editor-container">
+        <div class="toolbar">
+            <div class="tool-group">
+                <select id="font-family" onchange="editor.applyStyle('fontFamily', this.value)" title="Police">
+                    <option value="Inter">Inter</option>
+                    <option value="Arial">Arial</option>
+                    <option value="Times New Roman">Times New Roman</option>
+                    <option value="Courier New">Courier New</option>
+                    <option value="Georgia">Georgia</option>
+                </select>
+                <select id="font-size" onchange="editor.applyStyle('fontSize', this.value)" title="Taille">
+                    <option value="14px">14</option>
+                    <option value="16px">16</option>
+                    <option value="18px" selected>18</option>
+                    <option value="20px">20</option>
+                    <option value="24px">24</option>
+                    <option value="32px">32</option>
+                </select>
+            </div>
+            <div class="tool-separator"></div>
+            <div class="tool-group">
+                <button onclick="editor.format('bold')" title="Gras (Ctrl+B)"><i class="fas fa-bold"></i></button>
+                <button onclick="editor.format('italic')" title="Italique (Ctrl+I)"><i
+                        class="fas fa-italic"></i></button>
+                <button onclick="editor.format('underline')" title="Souligné (Ctrl+U)"><i
+                        class="fas fa-underline"></i></button>
+                <button onclick="editor.format('strikethrough')" title="Barré"><i
+                        class="fas fa-strikethrough"></i></button>
+            </div>
+            <div class="tool-separator"></div>
+            <div class="tool-group">
+                <div class="color-picker-wrapper" title="Couleur du texte">
+                    <i class="fas fa-font"></i>
+                    <input type="color" onchange="editor.applyStyle('color', this.value)">
+                </div>
+                <div class="color-picker-wrapper" title="Couleur de surbrillance">
+                    <i class="fas fa-highlighter"></i>
+                    <input type="color" value="#ffff00" onchange="editor.applyStyle('backgroundColor', this.value)">
+                </div>
+            </div>
+            <div class="tool-separator"></div>
+            <div class="tool-group">
+                <button onclick="editor.format('justifyLeft')" title="Aligner à gauche"><i
+                        class="fas fa-align-left"></i></button>
+                <button onclick="editor.format('justifyCenter')" title="Centrer"><i
+                        class="fas fa-align-center"></i></button>
+                <button onclick="editor.format('justifyRight')" title="Aligner à droite"><i
+                        class="fas fa-align-right"></i></button>
+                <button onclick="editor.format('justifyFull')" title="Justifier"><i
+                        class="fas fa-align-justify"></i></button>
+            </div>
+            <div class="tool-separator"></div>
+            <div class="tool-group">
+                <button onclick="editor.format('insertUnorderedList')" title="Liste à puces"><i
+                        class="fas fa-list-ul"></i></button>
+                <button onclick="editor.format('insertOrderedList')" title="Liste ordonnée"><i
+                        class="fas fa-list-ol"></i></button>
+            </div>
+            <div class="tool-separator"></div>
+            <div class="tool-group">
+                <button onclick="editor.insertLink()" title="Insérer un lien"><i class="fas fa-link"></i></button>
+                <button onclick="editor.insertImage()" title="Insérer une image"><i class="fas fa-image"></i></button>
+                <button onclick="editor.insertTable()" title="Insérer un tableau"><i class="fas fa-table"></i></button>
+            </div>
+            <div class="tool-separator"></div>
+            <div class="tool-group">
+                <button onclick="editor.toggleFindReplace()" title="Rechercher et remplacer"><i
+                        class="fas fa-search"></i></button>
+                <button onclick="editor.exportPDF()" title="Exporter en PDF / Imprimer"><i
+                        class="fas fa-file-pdf"></i></button>
+            </div>
+            <div class="tool-separator"></div>
+            <div class="tool-group">
+                <button onclick="editor.format('undo')" title="Annuler (Ctrl+Z)"><i class="fas fa-undo"></i></button>
+                <button onclick="editor.format('redo')" title="Rétablir (Ctrl+Y)"><i class="fas fa-redo"></i></button>
+            </div>
+        </div>
+        <div id="find-replace-bar" class="hidden">
+            <input type="text" id="find-input" placeholder="Rechercher...">
+            <input type="text" id="replace-input" placeholder="Remplacer par...">
+            <button onclick="editor.findAndReplace()">Remplacer tout</button>
+            <button onclick="editor.toggleFindReplace()"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="editor" contenteditable="true" placeholder="Commencez à écrire ici..."></div>
+        <div class="status-bar">
+            <div class="stats">
+                <span id="word-count">0 mots</span>
+                <span id="char-count">0 caractères</span>
+            </div>
+            <div id="save-status">Enregistré</div>
+        </div>
+    </div>
+    <script src="textEditor.js"></script>
+    <script>
+        const editor = new TextEditor();
+    </script>
+</body>
+
+</html>
